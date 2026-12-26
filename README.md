@@ -24,6 +24,14 @@ El sitio vive en el plan Cloud Startup del Hostinger de Pablo, como sitio PHP/HT
 
 Se publica el repo entero, incluidos `docs/` y este README: el `.htaccess` los devuelve como 404 (verificado el 14/10/2026: `docs/`, `README.md` y `.github/` dan 404, `.git/` da 403, http y www redirigen con 301 a https sin www).
 
+## Contador de visitas
+
+`visita.php` (26/12/2026, pedido por Nicolás). `main.js` le avisa una vez por visita (`sessionStorage`, así recargar no suma) y cada toque a un link de WhatsApp. Guarda solo la cuenta por día: visitas, toques a WhatsApp y visitas por origen (instagram, whatsapp, google, facebook, otro, directo). Sin IP, sin cookies y sin datos de la persona; los robots no cuentan.
+
+- El origen sale de `?o=` en el link (`?o=ig` para la bio de Instagram, `?o=wa` para pasarlo por WhatsApp; también `utm_source`) o de la página de donde viene. WhatsApp casi nunca manda de dónde viene, por eso conviene el `?o=wa`.
+- El archivo es `/home/u717999773/ef25-visitas/visitas.json`, fuera de la carpeta pública (`SetEnv EF25_VISITAS` en `.htaccess`). Lo crea solo la primera visita. En la compu se escribe en `.visitas/`, que está fuera de git y da 404.
+- Lo lee el tablero de Nicolás (repo `espacio-funcional-25-tablero`, pestaña Anuncios). En la vista previa de GitHub Pages no hay PHP: el aviso da 404 y no pasa nada.
+
 ## Google Search Console
 
 Propiedad de dominio `espaciofuncional25.com` en la cuenta de Google de Pablo, verificada el 14/10/2026 con un registro TXT `google-site-verification=…` en los DNS de Hostinger. **No borrar ese registro**: si se borra, se pierde la verificación. El sitemap está enviado (estado "Correcto") y la indexación de la portada, solicitada. Si Nicolás quiere ver las estadísticas, se lo agrega como usuario en Ajustes → Usuarios y permisos.

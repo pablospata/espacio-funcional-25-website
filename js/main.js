@@ -121,4 +121,34 @@
   /* ---------- año del pie ---------- */
   var anio = document.getElementById('anio');
   if (anio) anio.textContent = String(new Date().getFullYear());
+
+  /* ---------- contador de visitas (visita.php): una vez por visita y cada toque a WhatsApp ----------
+     El origen sale de ?o= (los links de la bio de Instagram y de WhatsApp lo traen: ?o=ig, ?o=wa)
+     o de la página de donde vino. Sin cookies ni datos de la persona. */
+  var ORIGEN_CORTO = { ig: 'instagram', wa: 'whatsapp', fb: 'facebook', g: 'google' };
+  function origenDeLaVisita() {
+    var o = (new URLSearchParams(location.search).get('o') || new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if (ORIGEN_CORTO[o]) return ORIGEN_CORTO[o];
+    if (['instagram', 'whatsapp', 'facebook', 'google'].indexOf(o) >= 0) return o;
+    var r = '';
+    try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { r = ''; }
+    if (!r || r === location.hostname) return 'directo';
+    if (/instagram\./.test(r)) return 'instagram';
+    if (/whatsapp\.|wa\.me/.test(r)) return 'whatsapp';
+    if (/facebook\.|fb\.|messenger\./.test(r)) return 'facebook';
+    if (/google\./.test(r)) return 'google';
+    return 'otro';
+  }
+  function avisar(tipo, origen) {
+    var url = 'visita.php?t=' + tipo + '&o=' + origen;
+    if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
+    try { fetch(url, { method: 'POST', keepalive: true }); } catch (e) { /* sin red: no se cuenta */ }
+  }
+  var origen = origenDeLaVisita();
+  var yaContada = false;
+  try { yaContada = sessionStorage.getItem('ef25-visita') === '1'; sessionStorage.setItem('ef25-visita', '1'); } catch (e) { /* sin almacenamiento: cuenta igual */ }
+  if (!yaContada) avisar('v', origen);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href*="wa.me/"]')) avisar('wa', origen);
+  });
 })();

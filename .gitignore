@@ -3,3 +3,5 @@ docs/fotos-instagram/*
 !docs/fotos-instagram/INDICE.md
 *.log
 .DS_Store
+# contador de visitas cuando se prueba en la compu
+.visitas/
