@@ -63,7 +63,7 @@ El `.htaccess` no escribe el dominio: redirige a https y sin www con el host que
 
 ## Cupo
 
-**Máximo 9 por turno** (Nicolás, 13/10/2026; antes decía 7). Está en la descripción, `og:description` y el JSON-LD, en la bajada de la portada, la banda negra, el bloque del número grande (con 9 figuritas), la nota de los turnos y el pie.
+**"Grupos reducidos", sin número** (Nicolás, 26/12/2026: quiere poder aceptar más gente porque a veces faltan varios; antes decía "máximo 9", y al principio 7). Está en la descripción, `og:description` y el JSON-LD, en la bajada de la portada, la banda negra, el recuadro de Cómo es la clase (título "Grupos reducidos" con 5 figuritas, que ya no son una cantidad), la nota de los turnos y el pie. El tablero sigue con su propio cupo de 9 por turno.
 
 ## Decisiones tomadas sin Nicolás
 
