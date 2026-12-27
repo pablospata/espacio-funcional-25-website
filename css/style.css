@@ -229,6 +229,9 @@ ul, ol { margin: 0; padding: 0; }
 .clase-lado { display: grid; gap: 1.5rem; align-content: start; }
 .clase-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
 .clase-foto figcaption { margin-top: .625rem; }
+/* fila de fotos de clases: 2 por fila en el celular, 4 en la compu */
+.galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.galeria img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
 .cupo { display: grid; gap: 1.25rem; padding: 1.5rem; border-radius: var(--r); background: var(--blanco); box-shadow: var(--sombra); }
 .cupo-num { display: flex; align-items: center; gap: 1rem; }
 .cupo-num strong { font: 700 6.5rem/.8 var(--titulo); }
@@ -425,6 +428,7 @@ ul, ol { margin: 0; padding: 0; }
   .clase-foto { position: relative; }
   .clase-foto figcaption { position: absolute; top: 100%; left: 0; right: 0; }
   .clase-foto img { height: 100%; max-height: 26rem; }
+  .galeria { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 3.5rem; }
   .cupo { align-content: center; padding: 2.5rem; }
   .cupo-num strong { font-size: 7rem; }
 
